@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Country Finder</title></head>
+<body>
+    <h1>Search for a Country</h1>
+    <form action="/search" method="POST">
+        <input type="text" name="country" placeholder="e.g. India" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <% if (countryData) { %>
+        <div style="margin-top: 20px;">
+            <h2><%= countryData.name.common %></h2>
+            <img src="<%= countryData.flags.png %>" alt="Flag" width="150">
+            <p><strong>Capital:</strong> <%= countryData.capital ? countryData.capital[0] : 'N/A' %></p>
+            <p><strong>Population:</strong> <%= countryData.population.toLocaleString() %></p>
+            <p><strong>Region:</strong> <%= countryData.region %></p>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <p style="color: red;"><%= error %></p>
+    <% } %>
+</body>
+</html>
